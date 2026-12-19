@@ -8,44 +8,43 @@ app.use(express.json());
 const films = [
   {
     id: 1,
-    title: 'Inception',
+    title: 'yulduzlar urush1',
     year: 2010,
-    genre: 'Science fiction',
-    rating: 8.8
+    janr: 'Ilmiy fantastika',
+    reyting: 8.8
   },
   {
     id: 2,
-    title: 'Interstellar',
+    title: 'uyda y0lg1z',
     year: 2014,
-    genre: 'Science fiction',
-    rating: 8.7
+    janr: 'Ilmiy fantastika',
+    reyting: 8.7
   },
   {
     id: 3,
-    title: 'The Dark Knight',
+    title: 'uyda y0lg1z 2',
     year: 2008,
-    genre: 'Action',
-    rating: 9.0
+    janr: 'Jangari',
+    reyting: 9.0
   },
   {
     id: 4,
-    title: 'The Matrix',
+    title: 'uyda y0lg1z 3',
     year: 1999,
-    genre: 'Science fiction',
-    rating: 8.7
+    janr: 'Ilmiy fantastika',
+    reyting: 8.7
   },
   {
     id: 5,
-    title: 'The Lord of the Rings: The Fellowship of the Ring',
+    title: ' 4',
     year: 2001,
-    genre: 'Fantasy',
-    rating: 8.9
+    janr: 'Fantastika',
+    reyting: 8.9
   }
 ];
-
 app.get('/', (req, res) => {
   res.json({
-    message: 'Movies API is running',
+    message: 'shu s1lkaga k1r1n',
     endpoints: ['/films', '/films/:id', '/health']
   });
 });
