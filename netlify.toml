@@ -1,4 +1,5 @@
 [build]
+  command = "mkdir -p dist/asset && cp -r asset/. dist/asset/"
   publish = "dist"
   functions = "netlify/functions"
 
@@ -24,9 +25,4 @@
 [[redirects]]
   from = "/health"
   to = "/.netlify/functions/api/health"
-  status = 200
-
-[[redirects]]
-  from = "/asset/*"
-  to = "/.netlify/functions/api/asset/:splat"
   status = 200
