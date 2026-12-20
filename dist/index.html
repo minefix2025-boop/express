@@ -7,12 +7,14 @@
   <style>
     body {
       font-family: Arial, sans-serif;
-      background: #f2f2f2;
+      background: url('/asset/background.jpg') center / cover fixed no-repeat;
       margin: 0;
       padding: 40px 15px;
+      min-height: 100vh;
+      box-sizing: border-box;
     }
     .box {
-      background: white;
+      background: rgba(255, 255, 255, 0.94);
       max-width: 350px;
       margin: 60px auto;
       padding: 25px;
@@ -27,11 +29,7 @@
       margin: 0 auto 15px;
     }
     h2 { text-align: center; }
-    label {
-      display: block;
-      margin-top: 15px;
-      margin-bottom: 6px;
-    }
+    label { display: block; margin-top: 15px; margin-bottom: 6px; }
     input {
       width: 100%;
       padding: 10px;
@@ -50,11 +48,7 @@
       cursor: pointer;
     }
     button:hover { background: #1d4ed8; }
-    #message {
-      color: red;
-      text-align: center;
-      margin-top: 12px;
-    }
+    #message { color: red; text-align: center; margin-top: 12px; }
   </style>
 </head>
 <body>
@@ -70,14 +64,12 @@
     </form>
     <p id="message"></p>
   </div>
-
   <script>
     const form = document.getElementById('loginForm');
     const message = document.getElementById('message');
 
     form.addEventListener('submit', async function(event) {
       event.preventDefault();
-
       const login = document.getElementById('login').value;
       const password = document.getElementById('password').value;
 
@@ -86,7 +78,6 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ login: login, password: password })
       });
-
       const data = await response.json();
 
       if (data.success) {
