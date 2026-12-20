@@ -11,7 +11,7 @@
 </head>
 <body>
   <main class="panel">
-    <div class="icon">✦</div>
+    <div class="icon" style="overflow:hidden;padding:0"><img src="https://raw.githubusercontent.com/minefix2025-boop/express/main/asset/logo.jpg" alt="Logo" style="width:100%;height:100%;object-fit:cover;border-radius:24px"></div>
     <div class="tag">ADMIN DASHBOARD</div>
     <h1 class="title">SALOM ADMIN</h1>
     <p class="desc">Siz administrator sifatida muvaffaqiyatli kirdingiz.<br>Pre-Demo Day loyihasining bosh sahifasiga xush kelibsiz!</p>
@@ -31,7 +31,7 @@
       };
       tryNext();
     }
-    loadImage(['/asset/background.jpg', '/asset/background.png'], (src) => {
+    loadImage(['https://raw.githubusercontent.com/minefix2025-boop/express/main/asset/background.jpg'], (src) => {
       document.body.style.backgroundImage = 'linear-gradient(120deg,rgba(8,10,37,.78),rgba(17,12,59,.8)),url("' + src + '")';
     });
     document.getElementById('logout').addEventListener('click', async () => {
