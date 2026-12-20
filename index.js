@@ -17,7 +17,6 @@ const COOKIE_NAME = 'express_admin_session';
 app.use(bodyParser.urlencoded({ extended: false }));
 app.use(bodyParser.json());
 app.use('/assets', express.static(ASSETS));
-app.use(express.static(DIST));
 
 function sign(value) {
   return crypto.createHmac('sha256', SESSION_SECRET).update(value).digest('hex');
@@ -71,6 +70,8 @@ app.get('/', (req, res) => {
   if (getSession(req)) return res.redirect('/home');
   res.sendFile(path.resolve(DIST, 'index.html'));
 });
+
+app.use(express.static(DIST));
 
 app.post('/login', (req, res) => {
   const { login, password } = req.body || {};
