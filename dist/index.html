@@ -127,11 +127,11 @@
       tryNext();
     }
 
-    loadImage(['/asset/background.jpg', '/asset/background.png'], (src) => {
+    loadImage(['https://raw.githubusercontent.com/minefix2025-boop/express/main/asset/background.jpg'], (src) => {
       document.body.style.backgroundImage = 'linear-gradient(120deg,rgba(8,10,37,.78),rgba(17,12,59,.8)),url("' + src + '")';
     });
 
-    loadImage(['/asset/logo.png', '/asset/logo.jpg'], (src) => {
+    loadImage(['https://raw.githubusercontent.com/minefix2025-boop/express/main/asset/logo.jpg'], (src) => {
       const logo = document.getElementById('brandLogo');
       logo.src = src;
       logo.style.display = 'block';
