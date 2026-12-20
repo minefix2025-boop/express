@@ -127,11 +127,11 @@
       tryNext();
     }
 
-    loadImage(['/assets/background.jpg', '/assets/background.png'], (src) => {
+    loadImage(['/asset/background.jpg', '/asset/background.png'], (src) => {
       document.body.style.backgroundImage = 'linear-gradient(120deg,rgba(8,10,37,.78),rgba(17,12,59,.8)),url("' + src + '")';
     });
 
-    loadImage(['/assets/logo.png', '/assets/logo.jpg'], (src) => {
+    loadImage(['/asset/logo.png', '/asset/logo.jpg'], (src) => {
       const logo = document.getElementById('brandLogo');
       logo.src = src;
       logo.style.display = 'block';
