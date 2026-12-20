@@ -27,6 +27,6 @@
   status = 200
 
 [[redirects]]
-  from = "/*"
-  to = "/.netlify/functions/api/:splat"
+  from = "/asset/*"
+  to = "/.netlify/functions/api/asset/:splat"
   status = 200
