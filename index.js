@@ -5,9 +5,9 @@ const crypto = require('crypto');
 
 const app = express();
 const PORT = process.env.PORT || 7777;
-const ROOT = path.resolve(__dirname);
+const ROOT = path.resolve(__dirname, '..', '..');
 const DIST = path.resolve(ROOT, 'dist');
-const ASSETS = path.resolve(ROOT, 'assets');
+const ASSETS = path.resolve(ROOT, 'asset');
 
 const ADMIN_LOGIN = process.env.ADMIN_LOGIN || 'admin';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin';
@@ -16,7 +16,7 @@ const COOKIE_NAME = 'express_admin_session';
 
 app.use(bodyParser.urlencoded({ extended: false }));
 app.use(bodyParser.json());
-app.use('/assets', express.static(ASSETS));
+app.use('/asset', express.static(ASSETS));
 
 function sign(value) {
   return crypto.createHmac('sha256', SESSION_SECRET).update(value).digest('hex');
