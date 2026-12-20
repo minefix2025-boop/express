@@ -1,1 +1,0 @@
-# Assets\n\nOptional image files loaded automatically by the frontend:\n\n- `background.jpg` or `background.png` — page background.\n- `logo.png` or `logo.jpg` — login card logo.\n\nPlace your preferred images in this folder. If no image is present, the interface uses its built-in gradient background and icon.\n
