@@ -6,13 +6,18 @@ const fs = require('fs');
 
 const app = express();
 const PORT = process.env.PORT || 7777;
-const ROOT = path.resolve(__dirname, '..', '..');
-const DIST = path.resolve(ROOT, 'dist');
+const ROOT = __dirname;
+const DIST_DIRS = [
+  path.resolve(ROOT, 'dist'),
+  path.resolve(process.cwd(), 'dist'),
+  path.resolve(ROOT, '../../dist')
+];
+const DIST = DIST_DIRS.find(dir => fs.existsSync(dir)) || DIST_DIRS[0];
 const ASSET_DIRS = [
   path.resolve(ROOT, 'asset'),
   path.resolve(process.cwd(), 'asset'),
-  path.resolve(__dirname, '../../asset'),
-  path.resolve(__dirname, '../../../asset')
+  path.resolve(ROOT, '../../asset'),
+  path.resolve(ROOT, '../../../asset')
 ];
 const ASSETS = ASSET_DIRS.find(dir => fs.existsSync(dir)) || ASSET_DIRS[0];
 
