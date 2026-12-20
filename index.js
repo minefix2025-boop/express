@@ -1,66 +1,109 @@
 const express = require('express');
+const bodyParser = require('body-parser');
+const path = require('path');
+const crypto = require('crypto');
 
 const app = express();
 const PORT = process.env.PORT || 7777;
+const ROOT = path.resolve(__dirname);
+const DIST = path.resolve(ROOT, 'dist');
+const ASSETS = path.resolve(ROOT, 'assets');
 
-app.use(express.json());
+const ADMIN_LOGIN = process.env.ADMIN_LOGIN || 'admin';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin';
+const SESSION_SECRET = process.env.SESSION_SECRET || 'change-this-secret-before-production';
+const COOKIE_NAME = 'express_admin_session';
 
-const films = [
-  {
-    id: 1,
-    title: 'yulduzlar urush1',
-    year: 2010,
-    janr: 'Ilmiy fantastika',
-    reyting: 8.8
-  },
-  {
-    id: 2,
-    title: 'uyda y0lg1z',
-    year: 2014,
-    janr: 'Ilmiy fantastika',
-    reyting: 8.7
-  },
-  {
-    id: 3,
-    title: 'uyda y0lg1z 2',
-    year: 2008,
-    janr: 'Jangari',
-    reyting: 9.0
-  },
-  {
-    id: 4,
-    title: 'uyda y0lg1z 3',
-    year: 1999,
-    janr: 'Ilmiy fantastika',
-    reyting: 8.7
-  },
-  {
-    id: 5,
-    title: ' 4',
-    year: 2001,
-    janr: 'Fantastika',
-    reyting: 8.9
+app.use(bodyParser.urlencoded({ extended: false }));
+app.use(bodyParser.json());
+app.use('/assets', express.static(ASSETS));
+app.use(express.static(DIST));
+
+function sign(value) {
+  return crypto.createHmac('sha256', SESSION_SECRET).update(value).digest('hex');
+}
+
+function createSession(login) {
+  const payload = Buffer.from(JSON.stringify({
+    login,
+    expires: Date.now() + 8 * 60 * 60 * 1000
+  })).toString('base64url');
+
+  return payload + '.' + sign(payload);
+}
+
+function getSession(req) {
+  const cookieHeader = req.headers.cookie || '';
+  const cookie = cookieHeader.split('; ').find(item => item.startsWith(COOKIE_NAME + '='));
+  if (!cookie) return null;
+
+  const token = decodeURIComponent(cookie.slice(COOKIE_NAME.length + 1));
+  const parts = token.split('.');
+  if (parts.length !== 2) return null;
+
+  const [payload, signature] = parts;
+  const expected = sign(payload);
+
+  const actualBuffer = Buffer.from(signature);
+  const expectedBuffer = Buffer.from(expected);
+
+  if (actualBuffer.length !== expectedBuffer.length) return null;
+  if (!crypto.timingSafeEqual(actualBuffer, expectedBuffer)) return null;
+
+  try {
+    const session = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+    if (session.login !== ADMIN_LOGIN || session.expires < Date.now()) return null;
+    return session;
+  } catch {
+    return null;
   }
-];
+}
+
+function requireAdmin(req, res, next) {
+  if (!getSession(req)) {
+    if (req.path === '/home') return res.redirect('/');
+    return res.status(401).json({ success: false, message: 'Avval admin sifatida kiring.' });
+  }
+  next();
+}
+
 app.get('/', (req, res) => {
-  res.json({
-    message: 'shu s1lkaga k1r1n',
-    endpoints: ['/films', '/films/:id', '/health']
-  });
+  if (getSession(req)) return res.redirect('/home');
+  res.sendFile(path.resolve(DIST, 'index.html'));
 });
 
-app.get('/films', (req, res) => {
-  res.json(films);
-});
+app.post('/login', (req, res) => {
+  const { login, password } = req.body || {};
 
-app.get('/films/:id', (req, res) => {
-  const film = films.find(item => item.id === Number(req.params.id));
-
-  if (!film) {
-    return res.status(404).json({ error: 'Film not found' });
+  if (login !== ADMIN_LOGIN || password !== ADMIN_PASSWORD) {
+    return res.status(401).json({
+      success: false,
+      message: 'Siz admin emassiz! Admin login va parolni yozing.'
+    });
   }
 
-  res.json(film);
+  const session = createSession(ADMIN_LOGIN);
+  const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
+
+  res.setHeader(
+    'Set-Cookie',
+    COOKIE_NAME + '=' + encodeURIComponent(session) +
+    '; HttpOnly; Path=/; SameSite=Lax; Max-Age=28800' + secure
+  );
+
+  return res.json({ success: true, redirect: '/home' });
+});
+
+app.get('/home', requireAdmin, (req, res) => {
+  res.sendFile(path.resolve(DIST, 'home.html'));
+});
+
+app.post('/logout', (req, res) => {
+  res.setHeader(
+    'Set-Cookie',
+    COOKIE_NAME + '=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0'
+  );
+  res.json({ success: true, redirect: '/' });
 });
 
 app.get('/health', (req, res) => {
