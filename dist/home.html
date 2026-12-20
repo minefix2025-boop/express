@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101039">
+  <title>Admin bosh sahifa</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:white;background:radial-gradient(ellipse at 15% 15%,#3445b9 0,transparent 35%),radial-gradient(ellipse at 90% 85%,#7b2de2 0,transparent 38%),linear-gradient(135deg,#090d2c,#17104b 55%,#090d2c);background-size:cover;background-position:center}.panel{width:min(100%,720px);padding:clamp(28px,6vw,58px);border:1px solid #ffffff30;border-radius:28px;background:#ffffff12;backdrop-filter:blur(22px);box-shadow:0 30px 90px #0006;text-align:center}.icon{width:76px;height:76px;margin:0 auto 24px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(135deg,#6e58f1,#a24ee9);font-size:34px;box-shadow:0 15px 35px #7655ef66}.tag{color:#bfc3ee;font-size:12px;letter-spacing:.13em;font-weight:800}.title{font-size:clamp(38px,8vw,64px);letter-spacing:-.06em;margin:14px 0;background:linear-gradient(90deg,#fff,#a9d9ff,#c4aaff);-webkit-background-clip:text;background-clip:text;color:transparent}.desc{color:#c1c3df;line-height:1.7}.status{display:inline-flex;align-items:center;gap:8px;margin:22px 0 30px;padding:10px 14px;border:1px solid #ffffff24;background:#ffffff0d;border-radius:999px;color:#c8f7e9;font-size:12px}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:#4de0b0;box-shadow:0 0 12px #4de0b0}button{border:0;border-radius:12px;padding:13px 20px;color:white;background:linear-gradient(100deg,#6750e9,#934eea);font-weight:800;cursor:pointer}button:hover{filter:brightness(1.1)}.small{margin-top:24px;color:#777da9;font-size:11px}
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <div class="icon">✦</div>
+    <div class="tag">ADMIN DASHBOARD</div>
+    <h1 class="title">SALOM ADMIN</h1>
+    <p class="desc">Siz administrator sifatida muvaffaqiyatli kirdingiz.<br>Pre-Demo Day loyihasining bosh sahifasiga xush kelibsiz!</p>
+    <div class="status">Admin sessiyasi faol</div><br>
+    <button id="logout">Chiqish ↗</button>
+    <div class="small">© 2026 Pre-Demo Day · Express.js</div>
+  </main>
+  <script>
+    function loadImage(candidates, onSuccess) {
+      let index = 0;
+      const tryNext = () => {
+        if (index >= candidates.length) return;
+        const image = new Image();
+        image.onload = () => onSuccess(candidates[index]);
+        image.onerror = () => { index += 1; tryNext(); };
+        image.src = candidates[index] + '?v=1';
+      };
+      tryNext();
+    }
+    loadImage(['/assets/background.jpg', '/assets/background.png'], (src) => {
+      document.body.style.backgroundImage = 'linear-gradient(120deg,rgba(8,10,37,.78),rgba(17,12,59,.8)),url("' + src + '")';
+    });
+    document.getElementById('logout').addEventListener('click', async () => {
+      await fetch('/logout', { method: 'POST' });
+      window.location.href = '/';
+    });
+  </script>
+</body>
+</html>
