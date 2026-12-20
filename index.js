@@ -2,12 +2,19 @@ const express = require('express');
 const bodyParser = require('body-parser');
 const path = require('path');
 const crypto = require('crypto');
+const fs = require('fs');
 
 const app = express();
 const PORT = process.env.PORT || 7777;
 const ROOT = path.resolve(__dirname, '..', '..');
 const DIST = path.resolve(ROOT, 'dist');
-const ASSETS = path.resolve(ROOT, 'asset');
+const ASSET_DIRS = [
+  path.resolve(ROOT, 'asset'),
+  path.resolve(process.cwd(), 'asset'),
+  path.resolve(__dirname, '../../asset'),
+  path.resolve(__dirname, '../../../asset')
+];
+const ASSETS = ASSET_DIRS.find(dir => fs.existsSync(dir)) || ASSET_DIRS[0];
 
 const ADMIN_LOGIN = process.env.ADMIN_LOGIN || 'admin';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin';
@@ -17,6 +24,13 @@ const COOKIE_NAME = 'express_admin_session';
 app.use(bodyParser.urlencoded({ extended: false }));
 app.use(bodyParser.json());
 app.use('/asset', express.static(ASSETS));
+
+app.get('/asset/:file', (req, res) => {
+  const file = path.basename(req.params.file);
+  const filePath = path.join(ASSETS, file);
+  if (!fs.existsSync(filePath)) return res.status(404).send('Asset not found');
+  res.sendFile(filePath);
+});
 
 function sign(value) {
   return crypto.createHmac('sha256', SESSION_SECRET).update(value).digest('hex');
